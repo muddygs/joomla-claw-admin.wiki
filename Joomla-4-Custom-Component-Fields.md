@@ -6,7 +6,7 @@ The BIG key is setting the namespace in the form or filter_form XML file. This i
 `addfieldprefix` attribute to the `form` tag. There are programmatic ways of doing this via 
 [FormHelper](https://api.joomla.org/cms-4/classes/Joomla-CMS-Form-FormHelper.html), but unless you are
 managing forms programmatically, the easiest method is to set the namespace of custom fields in the form XML
-directly with this attribute.
+directly with this attribute. (See [syncPaths()](https://github.com/joomla/joomla-cms/blob/e3f21ebcd6fa4b4ba0c4f95409cc58d9a878ca3b/libraries/src/Form/Form.php#L1556))
 
 Another advantage: database access! After the model is initialized in __construct, so is the database. You
 will be able to make use of `$this->getDatabase()` in your field code.
