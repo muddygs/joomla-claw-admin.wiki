@@ -14,16 +14,18 @@ will be able to make use of `$this->getDatabase()` in your field code.
 In this repository's code, the base namespace for the admin interface is `ClawCorp\Component\Claw\Administrator`.
 Therefore, we are using the namespace `ClawCorp\Component\Claw\Administrator\Field` to scope our custom fields.
 
-The PHP for the custom fields are placed in `administrator/components/com_claw/src/Field`. The `type` used in the
-field/filter XML is the class name for the field. Example:
+The PHP for the custom fields are placed in `administrator/components/com_claw/src/Field`. The filename should be
+the same as the custom field class (e.g., NameOfFieldTypeField.php).
+
+**NOTE: ** The class name adds `Field` to the name used in the form/filter XML. This is how MVC scope a custom field:
 
     <?php
     ...
-    namespace ....\Field;
-    ....
+    namespace ...\Field;
+    ...
     class NameOfFieldTypeField extends ListField
 
-**NOTE: ** The class name adds `Field` to the name used in the XML. This is how MVC scope a custom field:
+The `type` used in the field/filter XML is the class name for the field (without Field). Example:
 
     <form addfieldprefix="...">
     <field
