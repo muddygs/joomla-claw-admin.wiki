@@ -1,10 +1,15 @@
 # Dev notes on creating a custom Joomla 4 MVC custom field
 
+> Assumption: extending an existing field class
+
 The BIG key is setting the namespace in the form or filter_form XML file. This is accomplished by adding the
 `addfieldprefix` attribute to the `form` tag. There are programmatic ways of doing this via 
 [FormHelper](https://api.joomla.org/cms-4/classes/Joomla-CMS-Form-FormHelper.html), but unless you are
 managing forms programmatically, the easiest method is to set the namespace of custom fields in the form XML
 directly with this attribute.
+
+Another advantage: database access! After the model is initialized in __construct, so is the database. You
+will be able to make use of `$this->getDatabase()` in your field code.
 
 In this repository's code, the base namespace for the admin interface is `ClawCorp\Component\Claw\Administrator`.
 Therefore, we are using the namespace `ClawCorp\Component\Claw\Administrator\Field` to scope our custom fields.
@@ -16,7 +21,7 @@ field/filter XML is the class name for the field. Example:
     ...
     namespace ....\Field;
     ....
-    class NameOfFieldTypeField [extends ListField]
+    class NameOfFieldTypeField extends ListField
 
 **NOTE: ** The class name adds `Field` to the name used in the XML. This is how MVC scope a custom field:
 
@@ -32,7 +37,7 @@ _can_ do this in the model, it is cleaner and reusable across your code.
 
 Before getting into methods, as least the `type` property should be set to the field type (without Field):
 
-    class NameOfFieldTypeField [extends ListField] {
+    class NameOfFieldTypeField extends ListField {
       protected $type = "NameOfField";
 
 Also, any custom (or customized) property should be defined for the class. For example, we have a ClawDaysList field,
@@ -56,6 +61,12 @@ In here, set any custom property values, otherwise, let the parent handle.
 As long as you are extending an existing field type, first call parent::setup, then you can process the custom 
 property. The XML values are passed in via `$this->element[]` and should be put into the class property.
 
+### getInput(): string
+
+This is where the HTML generation begins. Almost certainly, override of these methods will be needed. 
+`getInput` must return the HTML; a good starting point is to leverage the parent class 
+(unless you are also overriding this) by getting the layout data from `$data = $this->getLayoutData()`. From here,
+you can modify $data, for example, adding `<option>` tags to a list field
 
 # Helpers References
 * [Standard form field types](https://docs.joomla.org/Standard_form_field_types)
