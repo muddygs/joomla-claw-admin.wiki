@@ -63,6 +63,18 @@ In here, set any custom property values, otherwise, let the parent handle.
 As long as you are extending an existing field type, first call parent::setup, then you can process the custom 
 property. The XML values are passed in via `$this->element[]` and should be put into the class property.
 
+    public function setup(\SimpleXMLElement $element, $value, $group = null)
+    {
+        $result = parent::setup($element, $value, $group);
+
+        if ($result == true) {
+            // Example
+            $this->property  = $this->element['property'];
+        }
+
+        return $result;
+    }
+
 ### getInput(): string
 
 This is where the HTML generation begins. Almost certainly, override of these methods will be needed. 
