@@ -65,6 +65,22 @@ else:
 	echo $this->form->renderField('uid_readonly_uid');
 endif; ?>
 ```
+## Loading the form data
+Upon first load, we will get the data from the database, per normal operations. However, if we already have data AND if the uid data is from the readonly fields, we need to shunt that into uid in `loadFormData()`:
+
+[PresenterModel.php](../blob/main/component/admin/src/Model/PresenterModel.php):
+
+```
+    if (empty($data))
+    {
+      $data = $this->getItem();
+    } else {
+      // Handle readonly account data 
+      if ( !array_key_exists('uid', $data) && $data['uid_readonly_uid'] ?? 0 != 0) {
+        $data['uid'] = $data['uid_readonly_uid'];
+      }
+    }
+```
 
 ## Submission handling
 Finally, we shunt the uid_readonly_uid into uid with a custom validate(). If validation fails, `$data['uid']` will be set and similar to loading the record upon first edit, or will continue to save():
