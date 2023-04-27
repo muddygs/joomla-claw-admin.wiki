@@ -80,17 +80,3 @@ Finally, we shunt the uid_readonly_uid into uid with a custom validate() and sav
     return parent::validate($form, $data, $group);
   }
 ```
-
-One last item: we need to update the user state if there was an error since the form does not believe it has a uid field. At the end of save():
-
-```
-$result = parent::save($data);
-
-/** @var Joomla\CMS\Application\AdministratorApplication */
-$app = Factory::getApplication();
-$data = $app->getUserState('com_claw.edit.presenter.data', []);
-
-return $result;
-```
-
-TODO: double check that last item...
