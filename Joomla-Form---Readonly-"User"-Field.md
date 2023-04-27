@@ -67,7 +67,7 @@ endif; ?>
 ```
 
 ## Submission handling
-Finally, we shunt the uid_readonly_uid into uid with a custom validate() and save() in our model:
+Finally, we shunt the uid_readonly_uid into uid with a custom validate(). If validation fails, `$data['uid']` will be set and similar to loading the record upon first edit, or will continue to save():
 
 [PresenterModel.php](../blob/main/component/admin/src/Model/PresenterModel.php):
 
