@@ -21,9 +21,13 @@ Download the following tables from the J3 site:
 
 # Record module positions
 
+# Handling direct copy of above tables into J4
 
-# Install new template
-After installing J4 template and **setting as default**, the menu items need updating to point to the new template ID.
+The J4 admin engine does a pretty good job of recognizing table problems, but not everything is fully handled. Once the tables from J3 are copied to J4, use the admin interface to correct table problems (System -> Database).
+
+## Fixing menu styles
+
+After installing J4 front-end template and **setting as default**, the menu items need updating to point to the new template ID.
 
 1. Go to System > Site Templates Styles
 2. Note the ID of the template
@@ -31,3 +35,7 @@ After installing J4 template and **setting as default**, the menu items need upd
    ``UPDATE `s1fi8_menu` SET`template_style_id`='11' WHERE template_style_id=22;``  
    where "11" is the new ID and "22" is the old ID
 4. Copy any customizations such as .js and .css files
+
+## Fix `com_content` column definitions
+
+* `com_content` column `checked_out` must be nullable (change from DEFAULT 0 to DEFAULT NULL)
