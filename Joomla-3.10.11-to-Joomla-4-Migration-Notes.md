@@ -40,7 +40,9 @@ After installing J4 front-end template and **setting as default**, the menu item
 
 * `com_content` column `checked_out` must be nullable (change from DEFAULT 0 to DEFAULT NULL)
 
-## Test site - disabling most use logins
+## Test site - disabling most user logins
+
+**WARNING: This cannot be easily reversed. Use at your own risk.**
 
 ```
 UPDATE `#__users` AS t
