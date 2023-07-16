@@ -32,10 +32,23 @@ After installing J4 front-end template and **setting as default**, the menu item
 1. Go to System > Site Templates Styles
 2. Note the ID of the template
 3. Update the menu items in the database:  
-   ``UPDATE `s1fi8_menu` SET`template_style_id`='11' WHERE template_style_id=22;``  
+   ``UPDATE `#__menu` SET`template_style_id`='11' WHERE template_style_id=22;``  
    where "11" is the new ID and "22" is the old ID
 4. Copy any customizations such as .js and .css files
 
 ## Fix `com_content` column definitions
 
 * `com_content` column `checked_out` must be nullable (change from DEFAULT 0 to DEFAULT NULL)
+
+## Test site - disabling most use logins
+
+```
+UPDATE `#__users` AS t
+INNER JOIN (SELECT u.*, m.user_id, COUNT(m.user_id) AS user_id_count
+FROM `#__users` u
+LEFT OUTER JOIN `#__user_usergroup_map` m ON m.user_id = u.id
+GROUP BY u.id
+HAVING user_id_count =1) AS x
+SET t.block = 1
+WHERE t.id = x.id;
+```
